@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your daily calorie intake with this beautiful, easy-to-use calorie tracker. Set goals, log meals, and monitor your nutrition journey.">
+    <title>CaloriQ — Smart Calorie Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header id="app-header" class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                        <path d="M16 8C16 8 12 12 12 16C12 18.2 13.8 20 16 20C18.2 20 20 18.2 20 16C20 12 16 8 16 8Z" fill="url(#logoGrad)"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="4" y1="4" x2="28" y2="28">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>CaloriQ</h1>
+                </div>
+                <p class="header-date" id="header-date"></p>
+            </div>
+            <div class="header-right">
+                <button id="btn-prev-day" class="nav-btn" aria-label="Previous day">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button id="btn-today" class="today-btn">Today</button>
+                <button id="btn-next-day" class="nav-btn" aria-label="Next day">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Overview -->
+            <section id="stats-section" class="stats-section">
+                <div class="calorie-ring-card glass-card">
+                    <div class="ring-container">
+                        <svg id="calorie-ring" class="calorie-ring" viewBox="0 0 160 160">
+                            <circle class="ring-bg" cx="80" cy="80" r="70" />
+                            <circle id="ring-progress" class="ring-progress" cx="80" cy="80" r="70" />
+                        </svg>
+                        <div class="ring-info">
+                            <span class="ring-consumed" id="ring-consumed">0</span>
+                            <span class="ring-label">of <span id="ring-goal">2000</span></span>
+                            <span class="ring-unit">kcal</span>
+                        </div>
+                    </div>
+                    <div class="ring-footer">
+                        <div class="ring-stat">
+                            <span class="stat-value remaining" id="stat-remaining">2000</span>
+                            <span class="stat-label">Remaining</span>
+                        </div>
+                        <div class="ring-divider"></div>
+                        <div class="ring-stat">
+                            <span class="stat-value consumed" id="stat-consumed">0</span>
+                            <span class="stat-label">Consumed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="macro-cards">
+                    <div class="macro-card glass-card macro-protein">
+                        <div class="macro-icon">🥩</div>
+                        <div class="macro-info">
+                            <span class="macro-value" id="macro-protein">0g</span>
+                            <span class="macro-label">Protein</span>
+                        </div>
+                        <div class="macro-bar-track"><div class="macro-bar" id="bar-protein"></div></div>
+                    </div>
+                    <div class="macro-card glass-card macro-carbs">
+                        <div class="macro-icon">🍞</div>
+                        <div class="macro-info">
+                            <span class="macro-value" id="macro-carbs">0g</span>
+                            <span class="macro-label">Carbs</span>
+                        </div>
+                        <div class="macro-bar-track"><div class="macro-bar" id="bar-carbs"></div></div>
+                    </div>
+                    <div class="macro-card glass-card macro-fat">
+                        <div class="macro-icon">🥑</div>
+                        <div class="macro-info">
+                            <span class="macro-value" id="macro-fat">0g</span>
+                            <span class="macro-label">Fat</span>
+                        </div>
+                        <div class="macro-bar-track"><div class="macro-bar" id="bar-fat"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Chart -->
+            <section id="weekly-section" class="weekly-section glass-card">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Weekly Overview
+                </h2>
+                <div class="chart-container" id="weekly-chart"></div>
+            </section>
+
+            <!-- Meal Sections -->
+            <section id="meals-section" class="meals-section">
+                <div class="meals-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                        Today's Meals
+                    </h2>
+                    <button id="btn-add-meal" class="btn-add" aria-label="Add meal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Meal
+                    </button>
+                </div>
+
+                <div class="meal-categories" id="meal-categories">
+                    <div class="meal-category" data-category="breakfast">
+                        <div class="category-header" id="cat-breakfast-header">
+                            <div class="category-left">
+                                <span class="category-emoji">🌅</span>
+                                <span class="category-name">Breakfast</span>
+                            </div>
+                            <span class="category-calories" id="cal-breakfast">0 kcal</span>
+                        </div>
+                        <div class="category-items" id="items-breakfast"></div>
+                    </div>
+                    <div class="meal-category" data-category="lunch">
+                        <div class="category-header" id="cat-lunch-header">
+                            <div class="category-left">
+                                <span class="category-emoji">☀️</span>
+                                <span class="category-name">Lunch</span>
+                            </div>
+                            <span class="category-calories" id="cal-lunch">0 kcal</span>
+                        </div>
+                        <div class="category-items" id="items-lunch"></div>
+                    </div>
+                    <div class="meal-category" data-category="dinner">
+                        <div class="category-header" id="cat-dinner-header">
+                            <div class="category-left">
+                                <span class="category-emoji">🌙</span>
+                                <span class="category-name">Dinner</span>
+                            </div>
+                            <span class="category-calories" id="cal-dinner">0 kcal</span>
+                        </div>
+                        <div class="category-items" id="items-dinner"></div>
+                    </div>
+                    <div class="meal-category" data-category="snacks">
+                        <div class="category-header" id="cat-snacks-header">
+                            <div class="category-left">
+                                <span class="category-emoji">🍿</span>
+                                <span class="category-name">Snacks</span>
+                            </div>
+                            <span class="category-calories" id="cal-snacks">0 kcal</span>
+                        </div>
+                        <div class="category-items" id="items-snacks"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goal Settings -->
+            <section id="goal-section" class="goal-section glass-card">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    Daily Goals
+                </h2>
+                <div class="goal-inputs">
+                    <div class="goal-input-group">
+                        <label for="goal-calories">Calories (kcal)</label>
+                        <input type="number" id="goal-calories" value="2000" min="500" max="10000">
+                    </div>
+                    <div class="goal-input-group">
+                        <label for="goal-protein">Protein (g)</label>
+                        <input type="number" id="goal-protein" value="150" min="0" max="500">
+                    </div>
+                    <div class="goal-input-group">
+                        <label for="goal-carbs">Carbs (g)</label>
+                        <input type="number" id="goal-carbs" value="250" min="0" max="800">
+                    </div>
+                    <div class="goal-input-group">
+                        <label for="goal-fat">Fat (g)</label>
+                        <input type="number" id="goal-fat" value="65" min="0" max="300">
+                    </div>
+                </div>
+                <button id="btn-save-goals" class="btn-save-goals">Save Goals</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Meal Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal glass-card" id="add-meal-modal">
+            <div class="modal-header">
+                <h2>Add Meal</h2>
+                <button id="btn-close-modal" class="btn-close-modal" aria-label="Close modal">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="meal-form" class="meal-form">
+                <div class="form-group">
+                    <label for="meal-name">Food Name</label>
+                    <input type="text" id="meal-name" placeholder="e.g. Grilled Chicken Breast" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="meal-category-select">Meal Category</label>
+                    <select id="meal-category-select" required>
+                        <option value="breakfast">🌅 Breakfast</option>
+                        <option value="lunch">☀️ Lunch</option>
+                        <option value="dinner">🌙 Dinner</option>
+                        <option value="snacks">🍿 Snacks</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meal-calories">Calories</label>
+                        <input type="number" id="meal-calories" placeholder="kcal" min="0" max="10000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-serving">Serving Size</label>
+                        <input type="text" id="meal-serving" placeholder="e.g. 200g" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label for="meal-protein">Protein (g)</label>
+                        <input type="number" id="meal-protein" placeholder="0" min="0" max="500">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-carbs">Carbs (g)</label>
+                        <input type="number" id="meal-carbs" placeholder="0" min="0" max="800">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-fat">Fat (g)</label>
+                        <input type="number" id="meal-fat" placeholder="0" min="0" max="300">
+                    </div>
+                </div>
+                <button type="submit" id="btn-submit-meal" class="btn-submit-meal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Add to Log
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
